@@ -98,7 +98,19 @@ Risk score mapping:
 | GET | `/dashboard` | Live visual dashboard |
 
 ---
+## ⚡ Performance
 
+Benchmarked locally by sending 100 sequential requests to the webhook endpoint:
+
+| Metric | Value |
+|---|---|
+| Pure risk-scoring computation | ~0.1 ms |
+| Average end-to-end request time | 7.5 ms |
+| Estimated throughput (single-threaded, sequential) | ~133 requests/sec |
+
+*Note: This was tested sequentially on a local machine, not under concurrent load. Since the pipeline is fully async, real-world throughput with concurrent requests and a proper load-testing setup (e.g. Locust) would likely be significantly higher.*
+
+---
 ## 🔮 Future Scope
 
 - Persistent storage (Redis/PostgreSQL) instead of in-memory state
